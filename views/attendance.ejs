@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance - StaffHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;font-family:'Segoe UI',sans-serif;background:#F5EFE6;padding:25px;">
+
+<div style="max-width:900px;margin:0 auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="color:#3E2723;margin:0;">🏖️ Attendance - <%= today %></h2>
+    <a href="/dashboard" style="color:#8D6E63;text-decoration:none;font-weight:600;">← Dashboard</a>
+  </div>
+
+  <!-- TOP CARD - YOUR myToday LOGIC -->
+  <div style="background:#fff;border-radius:14px;padding:25px;text-align:center;box-shadow:0 4px 20px rgba(62,39,35,0.08);margin-bottom:20px;border-top:6px solid #3E2723;">
+    <h2 style="color:#3E2723;margin:0;">Hi <%= user.full_name %> 👋</h2>
+    <p style="color:#8D6E63;margin:10px 0;">You are: <b style="color:#4E342E;"><%= myToday ? (myToday.clock_out ? 'Clocked Out' : 'Clocked In') : 'Clocked Out' %> ✅</b></p>
+    <p style="color:#8D6E63;margin:0 0 18px;">Clock In: <b style="color:#3E2723;"><%= myToday ? (myToday.clock_in || '-') : '-' %></b> | Clock Out: <b style="color:#3E2723;"><%= myToday ? (myToday.clock_out || '-') : '-' %></b></p>
+    <div>
+      <form action="/attendance/clock-in" method="POST" style="display:inline;">
+        <button type="submit" style="background:#8D6E63;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;">▶ Clock In</button>
+      </form>
+      <form action="/attendance/clock-out" method="POST" style="display:inline;">
+        <button type="submit" style="background:#C62828;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;margin-left:10px;">⏹ Clock Out</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WHO IS PRESENT - YOUR todays LOGIC -->
+  <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);margin-bottom:20px;">
+    <h3 style="color:#3E2723;margin:0 0 15px;">Who is Present Today (<%= todays.length %>)</h3>
+    <% if (todays.length > 0) { %>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <thead><tr><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Name</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Clock In</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Clock Out</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Status</th></tr></thead>
+      <tbody>
+        <% todays.forEach(a => { %>
+        <tr>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><b><%= a.user_id ? a.user_id.full_name : 'Unknown' %></b></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= a.clock_in || '-' %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= a.clock_out || '-' %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;"><span style="background:#E8F5E9;color:#2E7D32;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;"><%= a.status || 'Present' %></span></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } else { %><p style="text-align:center;color:#8D6E63;">No one clocked in yet.</p><% } %>
+  </div>
+
+  <!-- RECENT HISTORY - YOUR history LOGIC -->
+  <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);">
+    <h3 style="color:#3E2723;margin:0 0 15px;">Recent History</h3>
+    <% if (history.length > 0) { %>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <thead><tr><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Date</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Name</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Clock In</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Clock Out</th><th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Status</th></tr></thead>
+      <tbody>
+        <% history.forEach(a => { %>
+        <tr>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= a.date %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><b><%= a.user_id ? a.user_id.full_name : 'Unknown' %></b></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= a.clock_in || '-' %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= a.clock_out || '-' %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;"><span style="background:#EFEBE9;color:#5D4037;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;"><%= a.status || 'Present' %></span></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } else { %><p style="text-align:center;color:#8D6E63;">No history yet.</p><% } %>
+  </div>
+
+</div>
+</body>
+</html>

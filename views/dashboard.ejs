@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StaffHub Dashboard</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+    body { display:flex; background:#F5EFE6; }
+    .sidebar { width:230px; background:#3E2723; color:#fff; min-height:100vh; padding:20px; position:fixed; }
+    .sidebar h2 { font-size:22px; margin-bottom:30px; }
+    .sidebar h2 span { color:#D2A679; }
+    .sidebar a { display:block; color:#D7CCC8; text-decoration:none; padding:11px 12px; border-radius:8px; margin-bottom:6px; }
+    .sidebar a.active, .sidebar a:hover { background:#5D4037; color:#fff; }
+    .main { margin-left:230px; flex:1; padding:25px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .topbar h1 { font-size:24px; color:#3E2723; }
+    .topbar p { color:#8D6E63; font-size:14px; }
+    .user-badge { background:#fff; padding:8px 14px; border-radius:20px; font-weight:600; border:1px solid #D7CCC8; color:#4E342E; }
+    .cards { display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap; }
+    .card { background:#fff; flex:1; min-width:170px; padding:20px; border-radius:12px; box-shadow:0 1px 3px rgba(62,39,35,0.08); border-left:4px solid #A67C52; }
+    .card small { color:#8D6E63; }
+    .card h2 { font-size:28px; margin-top:5px; color:#3E2723; }
+    .green { color:#2E7D32; } .orange { color:#E65100; } .blue { color:#6D4C41; } .purple { color:#795548; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+    .box { background:#fff; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(62,39,35,0.08); }
+    .box h3 { color:#3E2723; }
+    .box-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+    .add-btn { background:#8D6E63; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px; }
+    .add-btn:hover { background:#6D4C41; }
+    .small-btn { background:#3E2723; color:#fff; padding:7px 12px; border-radius:7px; text-decoration:none; font-size:13px; font-weight:600; }
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; color:#8D6E63; font-size:12px; padding:10px 8px; border-bottom:1px solid #EFE5DC; }
+    td { padding:11px 8px; border-bottom:1px solid #F5EFE6; font-size:14px; color:#4E342E; }
+    .badge { padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+    .badge.active, .badge.present { background:#E8F5E9; color:#2E7D32; }
+    .badge.leave, .badge.pending { background:#FFF3E0; color:#E65100; }
+    .badge.inactive, .badge.absent { background:#FFEBEE; color:#C62828; }
+    .badge.approved { background:#E8F5E9; color:#2E7D32; }
+    .badge.late { background:#FFF8E1; color:#F57F17; }
+    .role-badge { background:#EFEBE9; color:#5D4037; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+    .empty { text-align:center; padding:20px; color:#8D6E63; font-size:14px; }
+    .action-link { text-decoration:none; margin-right:10px; font-weight:600; color:#6D4C41; }
+    @media(max-width:900px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Staff<span>Hub</span></h2>
+    <a href="/dashboard" class="active">📊 Dashboard</a>
+    <a href="/staff">👥 Staff</a>
+    <a href="/staff/add">➕ Add Staff</a>
+    <a href="/leave">🏖️ Leave</a>
+    <a href="/attendance">🕒 Attendance</a>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1>Welcome back, <%= user ? (user.full_name || user.fullName || user.name || user.email) : 'Admin' %> 👋</h1>
+        <p>Here's what's happening with your team today.</p>
+      </div>
+      <div class="user-badge">👤 <%= user ? (user.full_name || user.fullName || user.name || user.email) : 'Admin' %></div>
+    </div>
+
+    <%
+      const list = (typeof staffList !== 'undefined' && staffList) ? staffList : ((typeof staff !== 'undefined' && staff) ? staff : []);
+      const leaveList = (typeof leaves !== 'undefined' && leaves) ? leaves : ((typeof leaveRequests !== 'undefined' && leaveRequests) ? leaveRequests : []);
+      const attList = (typeof attendance !== 'undefined' && attendance) ? attendance : ((typeof attendanceList !== 'undefined' && attendanceList) ? attendanceList : []);
+
+      const total = list.length;
+      const activeCount = list.filter(s => (s.status || '').toLowerCase() === 'active').length;
+      const leaveCount = list.filter(s => (s.status || '').toLowerCase().includes('leave')).length;
+      const pendingLeave = leaveList.filter(l => (l.status || '').toLowerCase() === 'pending').length;
+      const approvedLeave = leaveList.filter(l => (l.status || '').toLowerCase() === 'approved').length;
+      const presentToday = attList.filter(a => (a.status || '').toLowerCase() === 'present').length;
+      const absentToday = attList.filter(a => (a.status || '').toLowerCase() === 'absent').length;
+      const lateToday = attList.filter(a => (a.status || '').toLowerCase() === 'late').length;
+    %>
+
+    <div class="cards">
+      <div class="card"><small>Total Staff</small><h2><%= total %></h2></div>
+      <div class="card"><small>Active</small><h2 class="green"><%= activeCount %></h2></div>
+      <div class="card"><small>On Leave (Staff Status)</small><h2 class="orange"><%= leaveCount %></h2></div>
+      <div class="card"><small>Pending Leave Requests</small><h2 class="purple"><%= pendingLeave %></h2></div>
+      <div class="card"><small>Approved Leave</small><h2 class="green"><%= approvedLeave %></h2></div>
+      <div class="card"><small>Present Today</small><h2 class="green"><%= attList.length ? presentToday : '-' %></h2></div>
+      <div class="card"><small>Absent / Late Today</small><h2 class="orange"><%= attList.length ? (absentToday + ' / ' + lateToday) : '-' %></h2></div>
+    </div>
+
+    <div class="box" style="margin-bottom:20px;">
+      <div class="box-head">
+        <h3>Recent Staff (<%= total %>)</h3>
+        <a href="/staff/add" class="add-btn">+ Add Staff</a>
+      </div>
+      <% if (list.length > 0) { %>
+      <table>
+        <thead><tr><th>NAME</th><th>EMAIL</th><th>ROLE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+        <tbody>
+          <% list.slice(0,5).forEach(s => { %>
+          <tr>
+            <td><b><%= s.full_name || s.fullName || s.name || 'No Name' %></b></td>
+            <td><%= s.email || '-' %></td>
+            <td><span class="role-badge"><%= s.role || '-' %></span></td>
+            <td>
+              <% const st = (s.status || 'Active').toLowerCase(); %>
+              <% if (st === 'active') { %><span class="badge active">Active</span>
+              <% } else if (st.includes('leave')) { %><span class="badge leave">On Leave</span>
+              <% } else { %><span class="badge inactive"><%= s.status %></span><% } %>
+            </td>
+            <td>
+              <a class="action-link" href="/staff/edit/<%= s._id %>">✏️ Edit</a>
+              <form action="/staff/delete/<%= s._id %>" method="POST" style="display:inline;" onsubmit="return confirm('Delete <%= s.full_name || s.fullName || s.name || 'staff' %>?')">
+                <button type="submit" style="background:none;border:none;color:#C62828;cursor:pointer;font-weight:600;">🗑️ Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } else { %>
+        <div class="empty">No staff found. <a href="/staff/add">+ Add Your First Staff</a></div>
+      <% } %>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="box-head">
+          <h3>🏖️ Leave Requests</h3>
+          <a href="/leave" class="small-btn">View All</a>
+        </div>
+        <% if (leaveList.length > 0) { %>
+        <table>
+          <thead><tr><th>NAME</th><th>TYPE / DATES</th><th>STATUS</th></tr></thead>
+          <tbody>
+            <% leaveList.slice(0,5).forEach(l => {
+              const lname = l.full_name || l.fullName || l.employeeName || l.name || (l.user && (l.user.full_name || l.user.fullName || l.user.name)) || (l.staff && (l.staff.full_name || l.staff.fullName || l.staff.name)) || 'Staff';
+              const ltype = l.leaveType || l.type || 'Leave';
+              const ldates = (l.startDate ? new Date(l.startDate).toLocaleDateString() : '') + (l.endDate ? ' - ' + new Date(l.endDate).toLocaleDateString() : '');
+              const lst = (l.status || 'Pending').toLowerCase();
+            %>
+            <tr>
+              <td><b><%= lname %></b><br><small style="color:#8D6E63;"><%= l.reason || '' %></small></td>
+              <td><%= ltype %><br><small style="color:#8D6E63;"><%= ldates %></small></td>
+              <td>
+                <% if (lst === 'approved') { %><span class="badge approved">Approved</span>
+                <% } else if (lst === 'rejected') { %><span class="badge inactive">Rejected</span>
+                <% } else { %><span class="badge pending">Pending</span><% } %>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } else { %>
+          <div class="empty">No leave requests yet.<br><br><a href="/leave" class="add-btn">+ Request Leave</a></div>
+        <% } %>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h3>🕒 Attendance Today</h3>
+          <a href="/attendance" class="small-btn">View All</a>
+        </div>
+        <% if (attList.length > 0) { %>
+        <table>
+          <thead><tr><th>NAME</th><th>CHECK-IN</th><th>STATUS</th></tr></thead>
+          <tbody>
+            <% attList.slice(0,5).forEach(a => {
+              const aname = a.full_name || a.fullName || a.employeeName || a.name || (a.user && (a.user.full_name || a.user.fullName || a.user.name)) || (a.staff && (a.staff.full_name || a.staff.fullName || a.staff.name)) || 'Staff';
+              const ast = (a.status || 'Present').toLowerCase();
+              const checkIn = a.checkIn || a.check_in || a.timeIn || a.time || a.checkInTime || '-';
+            %>
+            <tr>
+              <td><b><%= aname %></b></td>
+              <td><%= checkIn %></td>
+              <td>
+                <% if (ast === 'present') { %><span class="badge present">Present</span>
+                <% } else if (ast === 'late') { %><span class="badge late">Late</span>
+                <% } else if (ast === 'absent') { %><span class="badge absent">Absent</span>
+                <% } else { %><span class="badge present"><%= a.status %></span><% } %>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } else { %>
+          <div class="empty">No attendance recorded today.<br><br><a href="/attendance" class="add-btn">+ Mark Attendance</a></div>
+        <% } %>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

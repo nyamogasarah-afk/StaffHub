@@ -1,0 +1,44 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body { background: #f4f6f8; }
+
+.login-box {
+  width: 380px;
+  margin: 80px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.login-box h1 { color: #1a73e8; text-align: center; }
+.login-box p { text-align: center; color: #666; margin-bottom: 20px; }
+
+.login-box label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.login-box button:hover { background: #1557b0; }
+
+.error { background: #ffe0e0; color: #c00; padding: 10px; border-radius: 5px; margin-bottom: 10px; text-align: center; }
+
+.dashboard { max-width: 900px; margin: 40px auto; padding: 20px; }
+.cards { display: flex; gap: 15px; margin: 25px 0; }
+.card { background: white; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.card h3 { color: #666; font-size: 14px; }
+.card p { font-size: 28px; font-weight: bold; margin-top: 10px; }

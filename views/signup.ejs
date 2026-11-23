@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sign Up - StaffHub</title></head>
+<body style="margin:0;font-family:'Segoe UI',sans-serif;background:#F5EFE6;display:flex;justify-content:center;padding:40px 15px;">
+<div style="background:#fff;width:100%;max-width:420px;padding:28px;border-radius:14px;border-top:6px solid #3E2723;box-shadow:0 4px 20px rgba(62,39,35,0.1);">
+<h2 style="color:#3E2723;margin:0 0 5px;">Create Account</h2>
+<p style="color:#8D6E63;font-size:14px;margin:0 0 18px;">Sign up to join StaffHub.</p>
+<form action="/signup" method="POST">
+<label style="display:block;color:#4E342E;font-weight:600;font-size:14px;margin:12px 0 6px;">Full Name</label><input name="full_name" required placeholder="e.g. John Doe" style="width:100%;padding:12px;border:1.5px solid #D7CCC8;border-radius:10px;background:#FFFBF7;box-sizing:border-box;">
+<label style="display:block;color:#4E342E;font-weight:600;font-size:14px;margin:12px 0 6px;">Email</label><input name="email" type="email" required placeholder="john@company.com" style="width:100%;padding:12px;border:1.5px solid #D7CCC8;border-radius:10px;background:#FFFBF7;box-sizing:border-box;">
+<label style="display:block;color:#4E342E;font-weight:600;font-size:14px;margin:12px 0 6px;">Password</label><input name="password" type="password" required placeholder="Create a password" style="width:100%;padding:12px;border:1.5px solid #D7CCC8;border-radius:10px;background:#FFFBF7;box-sizing:border-box;">
+<button type="submit" style="width:100%;background:#8D6E63;color:#fff;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:20px;">Sign Up</button>
+</form>
+<a href="/login" style="display:block;text-align:center;margin-top:12px;color:#8D6E63;text-decoration:none;font-size:14px;font-weight:600;">Already have an account? Login</a>
+</div></body></html>

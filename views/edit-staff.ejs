@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><title>Edit Staff</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:'Segoe UI',sans-serif;background:#f1f5f9;display:flex;justify-content:center;padding:40px 16px}form{background:white;padding:28px;border-radius:16px;width:100%;max-width:450px;box-shadow:0 4px 20px rgba(0,0,0,.08)}h2{margin:0 0 20px}label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:#475569}input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;box-sizing:border-box}button{width:100%;background:#2563eb;color:white;border:none;padding:13px;border-radius:10px;font-weight:700;margin-top:20px;cursor:pointer}a{display:block;text-align:center;margin-top:14px;color:#64748b;text-decoration:none}</style>
+</head><body>
+<form method="POST" action="/staff/edit/<%= staff._id %>">
+<h2>Edit Staff</h2>
+<label>Full Name</label><input name="full_name" value="<%= staff.full_name %>" required>
+<label>Email</label><input name="email" type="email" value="<%= staff.email %>" required>
+<label>Role</label><select name="role">
+<option value="employee" <%= staff.role==='employee'?'selected':'' %>>Employee</option>
+<option value="hr_manager" <%= staff.role==='hr_manager'?'selected':'' %>>HR Manager</option>
+<option value="recruiter" <%= staff.role==='recruiter'?'selected':'' %>>Recruiter</option>
+<option value="line_manager" <%= staff.role==='line_manager'?'selected':'' %>>Line Manager</option>
+<option value="payroll_officer" <%= staff.role==='payroll_officer'?'selected':'' %>>Payroll Officer</option>
+<option value="asset_officer" <%= staff.role==='asset_officer'?'selected':'' %>>Asset Officer</option>
+<option value="admin" <%= staff.role==='admin'?'selected':'' %>>Admin</option>
+</select>
+<label>Status</label><select name="status"><option value="active" <%= staff.status==='active'?'selected':'' %>>Active</option><option value="inactive" <%= staff.status==='inactive'?'selected':'' %>>Inactive</option></select>
+<button type="submit">Update Staff</button>
+<a href="/dashboard">← Back to Dashboard</a>
+</form></body></html>

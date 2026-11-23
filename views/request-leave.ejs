@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><title>Request Leave</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:'Segoe UI',sans-serif;background:#f1f5f9;display:flex;justify-content:center;padding:40px 16px}form{background:white;padding:28px;border-radius:16px;width:100%;max-width:450px}label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:#475569}input,select,textarea{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;box-sizing:border-box}button{width:100%;background:#2563eb;color:white;border:none;padding:13px;border-radius:10px;font-weight:700;margin-top:20px;cursor:pointer}a{display:block;text-align:center;margin-top:14px;color:#64748b;text-decoration:none}</style>
+</head><body><form method="POST" action="/leave/request"><h2>🌴 Request Leave</h2>
+<label>Leave Type</label><select name="type"><option>Annual</option><option>Sick</option><option>Casual</option><option>Maternity</option><option>Unpaid</option></select>
+<label>Start Date</label><input type="date" name="start_date" required>
+<label>End Date</label><input type="date" name="end_date" required>
+<label>Reason</label><textarea name="reason" rows="3" required placeholder="e.g. Family trip"></textarea>
+<button type="submit">Submit Request</button><a href="/leave">← Back to Leave</a></form></body></html>

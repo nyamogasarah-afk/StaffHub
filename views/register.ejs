@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Up - StaffHub</title>
+  <style>
+    body { font-family: Arial; background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .box { background: white; padding: 30px; border-radius: 10px; width: 350px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #2563eb; margin: 0; }
+    p { text-align: center; color: #666; }
+    label { font-weight: bold; display: block; margin-top: 15px; }
+    input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 5px; margin-top: 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>StaffHub</h1>
+    <p>Create your account</p>
+    <% if (error) { %> <p style="color:red; text-align:center;"><%= error %></p> <% } %>
+    <form action="/register" method="POST">
+      <label>Name</label>
+      <input type="text" name="full_name" placeholder="Sarah Nyamoga" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="admin@staffhub.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Choose a password" required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <p style="margin-top:15px;">Already have an account? <a href="/" style="color:#2563eb; font-weight:bold;">Login</a></p>
+  </div>
+</body>
+</html>
