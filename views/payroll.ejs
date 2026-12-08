@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payroll - StaffHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;font-family:'Segoe UI',sans-serif;background:#F5EFE6;padding:25px;">
+<div style="max-width:1100px;margin:0 auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <a href="/dashboard" style="color:#8D6E63;text-decoration:none;font-weight:600;">← Dashboard</a>
+    <span style="color:#8D6E63;font-size:14px;"><%= user.full_name %> (<%= user.role %>)</span>
+  </div>
+
+  <h2 style="color:#3E2723;margin:0 0 20px;">Payroll (<%= payroll.length %> staff)</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:20px;">
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);">
+      <div style="color:#8D6E63;font-size:13px;">Total Gross</div>
+      <div style="color:#3E2723;font-size:22px;font-weight:700;">UGX <%= totals.gross.toLocaleString() %></div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);">
+      <div style="color:#8D6E63;font-size:13px;">Total NSSF (5%)</div>
+      <div style="color:#3E2723;font-size:22px;font-weight:700;">UGX <%= totals.nssf.toLocaleString() %></div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);">
+      <div style="color:#8D6E63;font-size:13px;">Total PAYE</div>
+      <div style="color:#3E2723;font-size:22px;font-weight:700;">UGX <%= totals.paye.toLocaleString() %></div>
+    </div>
+    <div style="background:#8D6E63;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);">
+      <div style="color:#F5EFE6;font-size:13px;">Total Net Pay</div>
+      <div style="color:#fff;font-size:22px;font-weight:700;">UGX <%= totals.net.toLocaleString() %></div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(62,39,35,0.08);overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <thead><tr>
+        <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Name</th>
+        <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Role</th>
+        <th style="text-align:right;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Gross</th>
+        <th style="text-align:right;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">NSSF</th>
+        <th style="text-align:right;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">PAYE</th>
+        <th style="text-align:right;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Net Pay</th>
+      </tr></thead>
+      <tbody>
+      <% payroll.forEach(p => { %>
+        <tr>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><b><%= p.full_name %></b></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= p.role %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;text-align:right;"><%= p.gross.toLocaleString() %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;text-align:right;"><%= p.nssf.toLocaleString() %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;text-align:right;"><%= p.paye.toLocaleString() %></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#3E2723;text-align:right;"><b><%= p.net.toLocaleString() %></b></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:#8D6E63;font-size:13px;">NSSF 5% employee contribution. PAYE calculated using Uganda tax bands. Access: admin, payroll_officer, hr_manager only.</p>
+</div>
+</body>
+</html>

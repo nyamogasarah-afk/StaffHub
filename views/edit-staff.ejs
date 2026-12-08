@@ -1,5 +1,23 @@
 <!DOCTYPE html><html><head><title>Edit Staff</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font-family:'Segoe UI',sans-serif;background:#f1f5f9;display:flex;justify-content:center;padding:40px 16px}form{background:white;padding:28px;border-radius:16px;width:100%;max-width:450px;box-shadow:0 4px 20px rgba(0,0,0,.08)}h2{margin:0 0 20px}label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:#475569}input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;box-sizing:border-box}button{width:100%;background:#2563eb;color:white;border:none;padding:13px;border-radius:10px;font-weight:700;margin-top:20px;cursor:pointer}a{display:block;text-align:center;margin-top:14px;color:#64748b;text-decoration:none}</style>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#F5EFE6;display:flex;justify-content:center;padding:40px 16px}
+form{background:#fff;width:100%;max-width:480px;border-radius:14px;padding:28px;box-shadow:0 4px 20px rgba(62,39,35,0.08)}
+h2{color:#3E2723;margin:0 0 20px}
+label{display:block;color:#8D6E63;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid #EFE5DC;border-radius:8px;background:#FFFBF7;color:#4E342E;font-family:'Segoe UI',sans-serif;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#8D6E63}
+button{width:100%;margin-top:22px;padding:12px;border:none;border-radius:8px;background:#8D6E63;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+button:hover{background:#6D4C41}
+a{display:block;text-align:center;margin-top:16px;color:#8D6E63;text-decoration:none;font-weight:600;font-size:14px}
+</style>
+
+
+
+
+
+    <!-- <style>body{font-family:'Segoe UI',sans-serif;background:#f1f5f9;display:flex;justify-content:center;padding:40px 16px}form{background:white;padding:28px;border-radius:16px;width:100%;max-width:450px;box-shadow:0 4px 20px rgba(0,0,0,.08)}h2{margin:0 0 20px}label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:#475569}input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;box-sizing:border-box}button{width:100%;background:#2563eb;color:white;border:none;padding:13px;border-radius:10px;font-weight:700;margin-top:20px;cursor:pointer}a{display:block;text-align:center;margin-top:14px;color:#64748b;text-decoration:none}</style> -->
 </head><body>
 <form method="POST" action="/staff/edit/<%= staff._id %>">
 <h2>Edit Staff</h2>
@@ -15,6 +33,7 @@
 <option value="admin" <%= staff.role==='admin'?'selected':'' %>>Admin</option>
 </select>
 <label>Status</label><select name="status"><option value="active" <%= staff.status==='active'?'selected':'' %>>Active</option><option value="inactive" <%= staff.status==='inactive'?'selected':'' %>>Inactive</option></select>
+<label>Salary (UGX)</label><input name="salary" type="number" min="0" value="<%= staff.salary || 0 %>" required>
 <button type="submit">Update Staff</button>
 <a href="/dashboard">← Back to Dashboard</a>
 </form></body></html>

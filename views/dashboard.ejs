@@ -52,6 +52,9 @@
     <a href="/staff/add">➕ Add Staff</a>
     <a href="/leave">🏖️ Leave</a>
     <a href="/attendance">🕒 Attendance</a>
+    <% if (user && ['admin','payroll_officer','hr_manager'].includes(user.role)) { %>
+<a href="/payroll">💰 Payroll</a>
+<% } %>
     <a href="/logout">🚪 Logout</a>
   </div>
 

@@ -23,7 +23,10 @@
           <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Email</th>
           <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Role</th>
           <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Status</th>
+           <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Salary (UGX)</th>
           <th style="text-align:left;color:#8D6E63;padding:10px 8px;border-bottom:1px solid #EFE5DC;">Actions</th>
+         
+           
         </tr>
       </thead>
       <tbody>
@@ -33,6 +36,7 @@
           <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= s.email %></td>
           <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= s.role %></td>
           <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;"><span style="background:#E8F5E9;color:#2E7D32;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;"><%= s.status %></span></td>
+          <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;color:#4E342E;"><%= (s.salary || 0).toLocaleString() %></td>
           <td style="padding:11px 8px;border-bottom:1px solid #F5EFE6;">
             <a href="/staff/edit/<%= s._id %>" style="background:#D2A679;color:#3E2723;padding:6px 10px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;">Edit</a>
             <form action="/staff/delete/<%= s._id %>" method="POST" style="display:inline;" onsubmit="return confirm('Delete <%= s.full_name %>?')">

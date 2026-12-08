@@ -6,6 +6,8 @@ require('dotenv').config();
 
 const app = express();
 
+
+
 app.use(session({
   secret: 'staffhub-secret',
   resave: false,
@@ -34,6 +36,15 @@ app.use('/', authRoutes);
 
 const staffRoutes = require('./routes/staff');
 app.use('/staff', staffRoutes);
+
+const leaveRoutes = require('./routes/leave');
+app.use('/leave', leaveRoutes);
+
+const attendanceRoutes = require('./routes/attendance')
+app.use('/attendance', attendanceRoutes);
+
+ const payrollRoutes = require('./routes/payroll');
+app.use('/payroll', payrollRoutes);
 
 
 // Home redirects to login
